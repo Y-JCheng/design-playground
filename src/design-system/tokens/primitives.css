@@ -1,0 +1,39 @@
+/*
+ * TIER 1 — PRIMITIVES
+ *
+ * Raw palette values. Theme-agnostic: nothing here knows about light/dark.
+ * Components and utilities must NEVER reference these directly — go through
+ * the semantic tier (semantic.css). Only semantic.css reads from this file.
+ *
+ * PLACEHOLDER VALUES: shadcn's default neutral palette. Replace with the real
+ * design-language palette in the follow-up pass. Keep the scale names stable
+ * (50…950) so semantic.css doesn't need to change when values do.
+ */
+:root {
+  /* Neutral scale */
+  --gray-50: oklch(0.985 0 0);
+  --gray-100: oklch(0.97 0 0);
+  --gray-200: oklch(0.922 0 0);
+  --gray-300: oklch(0.87 0 0);
+  --gray-400: oklch(0.708 0 0);
+  --gray-500: oklch(0.556 0 0);
+  --gray-600: oklch(0.439 0 0);
+  --gray-700: oklch(0.371 0 0);
+  --gray-800: oklch(0.269 0 0);
+  --gray-900: oklch(0.205 0 0);
+  --gray-950: oklch(0.145 0 0);
+
+  --white: oklch(1 0 0);
+  --white-a10: oklch(1 0 0 / 10%);
+  --white-a15: oklch(1 0 0 / 15%);
+
+  /* Brand hue — placeholder, TBD */
+  --brand-500: oklch(0.488 0.243 264.376);
+
+  /* Status hues — placeholder, TBD */
+  --red-400: oklch(0.704 0.191 22.216);
+  --red-600: oklch(0.577 0.245 27.325);
+
+  /* Radius base — placeholder */
+  --radius-base: 0.625rem;
+}
