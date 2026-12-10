@@ -5,34 +5,144 @@
  * Components and utilities must NEVER reference these directly — go through
  * the semantic tier (semantic.css). Only semantic.css reads from this file.
  *
- * PLACEHOLDER VALUES: shadcn's default neutral palette. Replace with the real
- * design-language palette in the follow-up pass. Keep the scale names stable
- * (50…950) so semantic.css doesn't need to change when values do.
+ * Palette: "Plush Minimal × Aqua Splash". Every colour has an 11-step scale
+ * (50…950). Neutrals are split per mode: stone (light) and navy (dark).
+ * Alpha variants are NOT stored here — semantic.css derives them with
+ * color-mix() so each hue has a single source of truth.
  */
 :root {
-  /* Neutral scale */
-  --gray-50: oklch(0.985 0 0);
-  --gray-100: oklch(0.97 0 0);
-  --gray-200: oklch(0.922 0 0);
-  --gray-300: oklch(0.87 0 0);
-  --gray-400: oklch(0.708 0 0);
-  --gray-500: oklch(0.556 0 0);
-  --gray-600: oklch(0.439 0 0);
-  --gray-700: oklch(0.371 0 0);
-  --gray-800: oklch(0.269 0 0);
-  --gray-900: oklch(0.205 0 0);
-  --gray-950: oklch(0.145 0 0);
+  /* Neutral · Warm Stone → Ink (light mode) */
+  --stone-50: #faf9f6;
+  --stone-100: #f0eee9;
+  --stone-200: #dedacf;
+  --stone-300: #c1c1bd;
+  --stone-400: #a6aaac;
+  --stone-500: #8c939c;
+  --stone-600: #727b86;
+  --stone-700: #596470;
+  --stone-800: #475569;
+  --stone-900: #2e3946;
+  --stone-950: #182026;
 
-  --white: oklch(1 0 0);
-  --white-a10: oklch(1 0 0 / 10%);
-  --white-a15: oklch(1 0 0 / 15%);
+  /* Neutral · Navy Slate (dark mode) */
+  --navy-50: #f1f5f9;
+  --navy-100: #d6dfec;
+  --navy-200: #b7c5db;
+  --navy-300: #8fa1be;
+  --navy-400: #6c7c99;
+  --navy-500: #4b5a75;
+  --navy-600: #364561;
+  --navy-700: #23314d;
+  --navy-800: #1b263b;
+  --navy-900: #131c2e;
+  --navy-950: #0b111e;
 
-  /* Brand hue — placeholder, TBD */
-  --brand-500: oklch(0.488 0.243 264.376);
+  /* AI · Aqua — PANTONE 14-4812 Aqua Splash is aqua-300 (#85ced1) */
+  --aqua-50: #f1fafb;
+  --aqua-100: #e1f2f3;
+  --aqua-200: #b8e3e6;
+  --aqua-300: #85ced1;
+  --aqua-400: #6abcc0;
+  --aqua-500: #4eabaf;
+  --aqua-600: #27979b;
+  --aqua-700: #1b8184;
+  --aqua-800: #146e71;
+  --aqua-900: #075a5d;
+  --aqua-950: #004143;
 
-  /* Status hues — placeholder, TBD */
-  --red-400: oklch(0.704 0.191 22.216);
-  --red-600: oklch(0.577 0.245 27.325);
+  /* Status · Info — Niagara Blue */
+  --info-50: #f0f5fc;
+  --info-100: #e3ecf7;
+  --info-200: #b7d0ef;
+  --info-300: #86addf;
+  --info-400: #6b92c4;
+  --info-500: #5177a9;
+  --info-600: #416492;
+  --info-700: #34547f;
+  --info-800: #2a486f;
+  --info-900: #1d3758;
+  --info-950: #0b213e;
+
+  /* Status · Success — Emerald Green */
+  --success-50: #f7fff9;
+  --success-100: #dcfce7;
+  --success-200: #b6f9cc;
+  --success-300: #87eea9;
+  --success-400: #4ade80;
+  --success-500: #35c266;
+  --success-600: #16a34a;
+  --success-700: #12853e;
+  --success-800: #146c34;
+  --success-900: #065827;
+  --success-950: #003e18;
+
+  /* Status · Warning — Amber */
+  --warning-50: #fffdf2;
+  --warning-100: #fef3c7;
+  --warning-200: #ffe9a7;
+  --warning-300: #ffd670;
+  --warning-400: #fbbf24;
+  --warning-500: #ee9c0a;
+  --warning-600: #d97706;
+  --warning-700: #b85805;
+  --warning-800: #9a4308;
+  --warning-900: #803500;
+  --warning-950: #5d2400;
+
+  /* Status · Error — Signal Red */
+  --error-50: #ffefef;
+  --error-100: #fee2e2;
+  --error-200: #ffc6c5;
+  --error-300: #ff9f9e;
+  --error-400: #f87171;
+  --error-500: #ec5250;
+  --error-600: #dc2626;
+  --error-700: #c01c1d;
+  --error-800: #a81818;
+  --error-900: #8b090d;
+  --error-950: #660004;
+
+  /* Chart · Indigo (series 2) */
+  --indigo-50: #f4f6ff;
+  --indigo-100: #e1e6ff;
+  --indigo-200: #c6cfff;
+  --indigo-300: #a4afff;
+  --indigo-400: #818cf8;
+  --indigo-500: #696ef8;
+  --indigo-600: #5454db;
+  --indigo-700: #4338ca;
+  --indigo-800: #3733a0;
+  --indigo-900: #2c2a80;
+  --indigo-950: #1d1c5c;
+
+  /* Chart · Terracotta (series 3) */
+  --terracotta-50: #fff4f1;
+  --terracotta-100: #ffe9e3;
+  --terracotta-200: #ffd4c9;
+  --terracotta-300: #ffb5a2;
+  --terracotta-400: #f7947a;
+  --terracotta-500: #e07a5f;
+  --terracotta-600: #c85a3e;
+  --terracotta-700: #a5452c;
+  --terracotta-800: #87341e;
+  --terracotta-900: #682716;
+  --terracotta-950: #461609;
+
+  /* Chart · Violet (series 4) */
+  --violet-50: #f9f5ff;
+  --violet-100: #f0e6ff;
+  --violet-200: #e2ceff;
+  --violet-300: #d0adff;
+  --violet-400: #c084fc;
+  --violet-500: #ad60fb;
+  --violet-600: #9445de;
+  --violet-700: #7e22ce;
+  --violet-800: #6621a0;
+  --violet-900: #501b7e;
+  --violet-950: #350d57;
+
+  /* Corporate brand CI — PANTONE 186 C. Same in light and dark. */
+  --brand-186c: #c8102e;
 
   /* Radius base — placeholder */
   --radius-base: 0.625rem;

@@ -46,6 +46,39 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Design-language tokens. Utility name = token name, e.g. bg-bg-canvas,
+     text-text-secondary, bg-status-info-bg, text-ai-accent-text. */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-glass: var(--bg-glass);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-action-primary-bg: var(--action-primary-bg);
+  --color-action-primary-text: var(--action-primary-text);
+  --color-action-secondary-bg: var(--action-secondary-bg);
+  --color-focus-ring: var(--focus-ring);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-text: var(--status-info-text);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-error-bg: var(--status-error-bg);
+  --color-status-error-text: var(--status-error-text);
+  --color-status-ring: var(--status-ring);
+  --color-ai-accent-primary: var(--ai-accent-primary);
+  --color-ai-accent-text: var(--ai-accent-text);
+  --color-ai-accent-tint: var(--ai-accent-tint);
+  --color-chart-series-1: var(--chart-series-1);
+  --color-chart-series-2: var(--chart-series-2);
+  --color-chart-series-3: var(--chart-series-3);
+  --color-chart-series-4: var(--chart-series-4);
+  --color-chart-series-5: var(--chart-series-5);
+  --color-brand-accent: var(--brand-accent);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

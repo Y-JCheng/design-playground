@@ -39,7 +39,7 @@ Three tiers, all imported from `src/app/globals.css`:
 
 `theme.css` is the Tailwind bridge (`@theme inline`) exposing semantic tokens as utilities (`bg-background`, `text-primary`, …). When adding a semantic token, add its `--color-*` line there too. Use semantic utilities in components, never raw primitives or hex values.
 
-**Current values are placeholders** (shadcn neutral). The real palette, radius and type scale are filled in a follow-up pass — edit `primitives.css` (and `semantic.css` mappings) only.
+**Palette is "Plush Minimal × Aqua Splash"**: 10 tonal scales (50–950) in `primitives.css` — stone (light neutrals), navy (dark neutrals), aqua (AI), info/success/warning/error (status), indigo/terracotta/violet (chart series 2–4). `semantic.css` has two groups: design-language tokens (`bg-canvas`, `text-primary`, `action-primary-bg`, `status-info-bg`, `ai-accent-primary`, `chart-series-1`, `brand-accent`, …) and shadcn aliases (`--background`, `--primary`, …) that point at them. Alpha tints use `color-mix()` on a primitive. `brand-accent` (PANTONE 186 C) is for brand identification only — never a UI state. Radius and type scale are still placeholders.
 
 `shadcn init/add` may try to rewrite `globals.css` token blocks; keep tokens in `tokens/` and revert such changes.
 
