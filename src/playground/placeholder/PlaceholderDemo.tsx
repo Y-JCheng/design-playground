@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/design-system/components/Button";
 
 export function PlaceholderDemo() {
   return (

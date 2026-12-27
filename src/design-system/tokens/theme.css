@@ -9,10 +9,30 @@
  * Tier 3 (component tokens) would be added in a separate file only when a
  * component needs an override the semantic tokens can't express.
  */
+/* An invalid control: aria-invalid on itself, or data-invalid set by its RadioGroup. */
+@custom-variant is-invalid (&:is([aria-invalid="true"], [data-invalid="true"]));
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  /* Latin and digits: Figtree. Chinese (Figtree has no CJK glyphs, so the
+     browser falls through per character): PingFang TC on Mac/iOS (system, no
+     download), Noto Sans TC webfont elsewhere, Microsoft JhengHei last. */
+  --font-sans: var(--font-figtree), "PingFang TC", var(--font-noto-sans-tc), "Microsoft JhengHei", sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+
+  /* Tailwind text sizes -> type scale (typography.css), so shadcn components
+     that use text-xs/sm/base inherit the design-language metrics.
+     Only the fixed-size variants map here; h1–h6 change size at 900px, which a
+     single Tailwind size can't express, so use text-h1…h6 for those. */
+  --text-xs: 0.75rem; /* caption */
+  --text-xs--line-height: 1.6;
+  --text-xs--letter-spacing: 0.4px;
+  --text-sm: 0.875rem; /* body2 */
+  --text-sm--line-height: 1.5;
+  --text-sm--letter-spacing: 0.17px;
+  --text-base: 1rem; /* body1 */
+  --text-base--line-height: 1.5;
+  --text-base--letter-spacing: 0.15px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -52,6 +72,13 @@
   --color-bg-surface: var(--bg-surface);
   --color-bg-subtle: var(--bg-subtle);
   --color-bg-glass: var(--bg-glass);
+  --color-border-control: var(--border-control);
+  --color-border-control-hover: var(--border-control-hover);
+  --color-border-field: var(--border-field);
+  --color-field: var(--field-bg);
+  --color-field-invalid: var(--field-invalid-bg);
+  --color-selected-bg: var(--selected-bg);
+  --color-selected-text: var(--selected-text);
   --color-border-subtle: var(--border-subtle);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -59,6 +86,8 @@
   --color-action-primary-bg: var(--action-primary-bg);
   --color-action-primary-text: var(--action-primary-text);
   --color-action-secondary-bg: var(--action-secondary-bg);
+  --color-action-neutral-bg: var(--action-neutral-bg);
+  --color-action-neutral-text: var(--action-neutral-text);
   --color-focus-ring: var(--focus-ring);
   --color-status-info-bg: var(--status-info-bg);
   --color-status-info-text: var(--status-info-text);
@@ -78,12 +107,38 @@
   --color-chart-series-4: var(--chart-series-4);
   --color-chart-series-5: var(--chart-series-5);
   --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-on: var(--brand-accent-on);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Spacing: Tailwind's own 4px scale (gap-4, p-6 …) everywhere. Only the
+     responsive layout values are named (values + 900px switch in spacing.css):
+     px-page, gap-section, mt-section … */
+  --spacing-page: var(--layout-page-margin);
+  --spacing-section: var(--layout-section-gap);
+
+  /* The design breakpoint (type scale and layout values switch here).
+     `desktop:` — Tailwind's md (768) / lg (1024) stay as they are, because
+     shadcn components use them. */
+  --breakpoint-desktop: 900px;
+
+  /* Radius scale. Fixed steps (not multiples of --radius) so shadcn's
+     rounded-md/lg/xl land exactly on the design rule:
+       control radius by height — xs 24px → md 8px · sm/md 32–40px → lg 12px
+                                   · lg/xl 48–56px → xl 16px
+       small boxes (checkbox 16px) → sm 4px
+       containers (card, dialog) → xl 16px; floating panels (popover, menu) → lg 12px
+     Nested corners: inner radius = outer radius − padding (menu 12 → item 8). */
+  /* Control lift (semantic.css): shadow-control, hover:shadow-control-hover */
+  --shadow-control: var(--elevation-control);
+  --shadow-control-hover: var(--elevation-control-hover);
+  /* Surface lift (semantic.css): shadow-raised, shadow-overlay */
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
+
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: var(--radius); /* 12px */
+  --radius-xl: 1rem; /* 16px */
+  --radius-2xl: 1.25rem; /* 20px */
+  --radius-3xl: 1.5rem; /* 24px */
+  --radius-4xl: 2rem; /* 32px */
 }

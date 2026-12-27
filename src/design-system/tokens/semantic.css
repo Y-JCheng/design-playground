@@ -20,17 +20,50 @@
   --bg-canvas: var(--stone-100);
   --bg-surface: var(--stone-50);
   --bg-subtle: var(--stone-100);
-  --bg-glass: color-mix(in srgb, var(--stone-50) 85%, transparent);
+  /* Glass (non-interactive surfaces only): fill opacity is the least that keeps
+     text-secondary at 4.5:1 even over a pure black backdrop. */
+  --bg-glass: color-mix(in srgb, var(--stone-50) 91%, transparent);
+  --glass-blur: 16px;
+  --glass-saturate: 140%;
   --border-subtle: var(--stone-200);
+  /* Boundary of controls (input, checkbox, switch track): ≥3:1 on canvas and surface (WCAG 1.4.11) */
+  --border-control: var(--stone-550);
+  /* Filled fields: ≥3:1 on surface (card, dialog), the place fields live. On bare canvas light is ~2.8:1 — put fields on a surface. */
+  --border-field: var(--stone-525);
+  --border-control-hover: color-mix(in srgb, var(--border-control), var(--foreground) 25%);
+  --field-bg: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --field-invalid-bg: color-mix(in srgb, var(--status-error-bg) 55%, transparent);
   --text-primary: var(--stone-950);
   --text-secondary: var(--stone-700);
   --text-disabled: var(--stone-500);
 
-  /* 1 · Interactive actions */
-  --action-primary-bg: var(--stone-950);
+  /* 1 · Interactive actions. Rule: primary = info. The primary action uses
+     the info blue in every variant (SentimentButton aliases primary to info),
+     so it reads as the product colour, distinct from ink-black body text.
+     Pointing at the token (not a primitive) means the two can never drift. */
+  --action-primary-bg: var(--info-575); /* lighter than --status-info-text (info-800): that one is for text on tints, this one is a fill */
   --action-primary-text: var(--stone-50);
   --action-secondary-bg: var(--stone-200);
+  --action-neutral-bg: var(--stone-700);
+  --action-neutral-text: var(--stone-50);
   --focus-ring: var(--stone-800);
+
+  /* 1 · Selected: nav items, list rows, menu items (soft tint of the info hue) */
+  --selected-bg: var(--status-info-bg);
+  --selected-text: var(--status-info-text);
+
+  /* 1 · Interaction states. A hover / pressed layer of the control's own ink is
+     mixed into its fill at these strengths (see components/button-states.ts);
+     raised controls get a soft lift. Tune the feel of every button here. */
+  --state-hover: 6%;
+  --state-pressed: 9%;
+  /* Solid fills need a stronger layer: 6% moves a filled button's lightness by under 2 L*, below what the eye notices (~2.3) */
+  --state-hover-filled: 16%;
+  --state-pressed-filled: 24%;
+  /* Shadows are tinted by the element casting them (see the element-level rules at the end of this file):
+     --shadow-base is the neutral ink, --shadow-tint-mix how much of the element's own colour goes into it. */
+  --shadow-base: var(--stone-950);
+  --shadow-tint-mix: 70%;
 
   /* 1 · Status (tinted pill: bg + text). Ring keeps a pale tint legible on warm paper. */
   --status-info-bg: var(--info-100);
@@ -57,6 +90,7 @@
 
   /* 1 · Corporate brand — identification only, never a UI state */
   --brand-accent: var(--brand-186c);
+  --brand-accent-on: var(--stone-50); /* text on a brand-accent fill, ≥4.5:1 */
 
   /* 2 · shadcn aliases */
   --background: var(--bg-canvas);
@@ -75,7 +109,7 @@
   --accent-foreground: var(--text-primary);
   --destructive: var(--status-error-text);
   --border: var(--border-subtle);
-  --input: var(--border-subtle);
+  --input: var(--border-control); /* field boundary: ≥3:1 (WCAG 1.4.11) */
   --ring: var(--focus-ring);
   --chart-1: var(--chart-series-1);
   --chart-2: var(--chart-series-2);
@@ -98,17 +132,41 @@
   --bg-canvas: var(--navy-950);
   --bg-surface: var(--navy-900);
   --bg-subtle: var(--navy-800);
-  --bg-glass: color-mix(in srgb, var(--navy-800) 82%, transparent);
+  --bg-glass: color-mix(in srgb, var(--navy-800) 93%, transparent);
+  --glass-blur: 16px;
+  --glass-saturate: 140%;
   --border-subtle: var(--navy-700);
+  --border-control: var(--navy-450);
+  --border-field: var(--navy-425);
+  --border-control-hover: color-mix(in srgb, var(--border-control), var(--foreground) 25%);
+  --field-bg: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --field-invalid-bg: color-mix(in srgb, var(--status-error-bg) 55%, transparent);
   --text-primary: var(--navy-50);
   --text-secondary: var(--navy-300);
   --text-disabled: var(--navy-500);
 
-  /* 1 · Interactive actions */
-  --action-primary-bg: var(--navy-50);
+  /* 1 · Interactive actions (primary = info, see :root) */
+  --action-primary-bg: var(--status-info-text);
   --action-primary-text: var(--navy-950);
   --action-secondary-bg: var(--navy-700);
+  --action-neutral-bg: var(--navy-300);
+  --action-neutral-text: var(--navy-950);
   --focus-ring: var(--navy-300);
+
+  /* 1 · Selected: nav items, list rows, menu items (soft tint of the info hue) */
+  --selected-bg: var(--status-info-bg);
+  --selected-text: var(--status-info-text);
+
+  /* 1 · Interaction states (same meaning as :root; shadows are stronger on dark) */
+  --state-hover: 6%;
+  --state-pressed: 9%;
+  /* Solid fills need a stronger layer: 6% moves a filled button's lightness by under 2 L*, below what the eye notices (~2.3) */
+  /* dark fills are already light, so mixing toward the light ink moves them less: stronger layer */
+  --state-hover-filled: 28%;
+  --state-pressed-filled: 40%;
+  --shadow-base: var(--navy-950);
+  --shadow-tint-mix: 40%;
+
 
   /* 1 · Status — tints are alpha over the surface, not solid colours */
   --status-info-bg: color-mix(in srgb, var(--info-500) 22%, transparent);
@@ -135,6 +193,7 @@
 
   /* 1 · Corporate brand — unchanged in dark */
   --brand-accent: var(--brand-186c);
+  --brand-accent-on: var(--stone-50);
 
   /* 2 · shadcn aliases — same wiring as :root. Needed for a nested `.dark`
      wrapper (custom properties inherit their *computed* value, so a child
@@ -155,7 +214,7 @@
   --accent-foreground: var(--text-primary);
   --destructive: var(--status-error-text);
   --border: var(--border-subtle);
-  --input: var(--border-subtle);
+  --input: var(--border-control); /* field boundary: ≥3:1 (WCAG 1.4.11) */
   --ring: var(--focus-ring);
   --chart-1: var(--chart-series-1);
   --chart-2: var(--chart-series-2);
@@ -170,4 +229,63 @@
   --sidebar-accent-foreground: var(--text-primary);
   --sidebar-border: var(--border-subtle);
   --sidebar-ring: var(--focus-ring);
+}
+
+/* Hairline for filled fields: 0.5px on high-density screens, 1px elsewhere (0.5px would blur or vanish at 1x). */
+:root {
+  --border-hairline: 1px;
+}
+@media (min-resolution: 2dppx) {
+  :root {
+    --border-hairline: 0.5px;
+  }
+}
+
+/*
+ * SHADOWS — tinted by the element that casts them.
+ *
+ * A shadow is the neutral ink (--shadow-base) with a share (--shadow-tint-mix) of the casting
+ * element's own colour mixed in, so a blue button casts a bluish shadow, a green alert a greenish
+ * one, and a plain card a neutral one. An element opts in with `--shadow-tint: <its colour>`;
+ * everything else uses the neutral ink. The shadow tokens are declared on every element (at zero
+ * specificity) instead of on :root, so var(--shadow-tint) is resolved by the element that uses
+ * them; it sits in @layer base so Tailwind utilities (`[--shadow-tint:…]`) can override it;
+ * --shadow-tint is reset on every element so a child never inherits its parent's tint.
+ * Dark mode mixes less tint in: a light tint would otherwise glow on a dark page.
+ */
+@layer base {
+:where(:root, :root *) {
+  --shadow-tint: var(--shadow-base);
+  --_shadow: color-mix(in srgb, var(--shadow-tint) var(--shadow-tint-mix), var(--shadow-base));
+  --elevation-control:
+    0 1px 2px color-mix(in srgb, var(--_shadow) 16%, transparent);
+  --elevation-control-hover:
+    0 2px 6px color-mix(in srgb, var(--_shadow) 18%, transparent);
+  --elevation-raised:
+    0 1px 2px color-mix(in srgb, var(--_shadow) 8%, transparent),
+    0 4px 12px color-mix(in srgb, var(--_shadow) 8%, transparent);
+  --elevation-overlay:
+    0 2px 4px color-mix(in srgb, var(--_shadow) 8%, transparent),
+    0 12px 32px color-mix(in srgb, var(--_shadow) 16%, transparent);
+  --glass-shadow:
+    0 0 0 1px color-mix(in srgb, var(--_shadow) 8%, transparent),
+    0 8px 24px color-mix(in srgb, var(--_shadow) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--stone-50) 70%, transparent);
+}
+:where(.dark, .dark *) {
+  --elevation-control:
+    0 1px 2px color-mix(in srgb, var(--_shadow) 60%, transparent);
+  --elevation-control-hover:
+    0 2px 6px color-mix(in srgb, var(--_shadow) 60%, transparent);
+  --elevation-raised:
+    0 1px 2px color-mix(in srgb, var(--_shadow) 40%, transparent),
+    0 4px 12px color-mix(in srgb, var(--_shadow) 40%, transparent);
+  --elevation-overlay:
+    0 2px 4px color-mix(in srgb, var(--_shadow) 40%, transparent),
+    0 12px 32px color-mix(in srgb, var(--_shadow) 56%, transparent);
+  --glass-shadow:
+    0 0 0 1px color-mix(in srgb, var(--navy-50) 10%, transparent),
+    0 8px 24px color-mix(in srgb, var(--_shadow) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--navy-50) 14%, transparent);
+}
 }

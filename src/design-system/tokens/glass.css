@@ -1,0 +1,43 @@
+/*
+ * GLASS
+ *
+ * A restrained "liquid glass" surface, for NON-interactive components only
+ * (tooltip, hover card, toast, dialog). Never put it on a control or on a
+ * surface whose job is holding controls the user must find quickly.
+ *
+ * Recipe: a nearly opaque tinted fill (--bg-glass), a soft blur + saturation
+ * of whatever is behind, a 1px top highlight and a hairline edge, and a soft
+ * shadow (--glass-shadow). No refraction filter: it costs performance and
+ * makes text shimmer.
+ *
+ * Readability: the fill opacity is chosen so that text-primary and
+ * text-secondary stay ≥ 4.5:1 over the worst possible backdrop (pure black or
+ * pure white). Use only those two text colours on glass.
+ *
+ * Falls back to the solid surface when the user asks for less transparency,
+ * the browser lacks backdrop-filter, or forced colors (high contrast) is on.
+ */
+@utility glass {
+  background-color: var(--bg-glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--bg-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (forced-colors: active) {
+    background-color: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid CanvasText;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--bg-surface);
+  }
+}

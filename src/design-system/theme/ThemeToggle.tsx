@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="Toggle theme"
+      title="Toggle theme"
     >
       {/* CSS-driven labels avoid a hydration mismatch (theme is unknown on the server) */}
       <span className="dark:hidden">Light</span>

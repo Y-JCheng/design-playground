@@ -18,6 +18,8 @@
   --stone-300: #c1c1bd;
   --stone-400: #a6aaac;
   --stone-500: #8c939c;
+  --stone-525: #888f98; /* half step: field borders, 3.1:1 on stone-50 (surface) */
+  --stone-550: #7f8791; /* half step: control borders, 3.1:1 on stone-100 */
   --stone-600: #727b86;
   --stone-700: #596470;
   --stone-800: #475569;
@@ -30,6 +32,8 @@
   --navy-200: #b7c5db;
   --navy-300: #8fa1be;
   --navy-400: #6c7c99;
+  --navy-425: #5a6a86; /* half step: field borders, 3.1:1 on navy-900 (surface) */
+  --navy-450: #62728e; /* half step: control borders, 3.1:1 on navy-800 */
   --navy-500: #4b5a75;
   --navy-600: #364561;
   --navy-700: #23314d;
@@ -57,6 +61,7 @@
   --info-300: #86addf;
   --info-400: #6b92c4;
   --info-500: #5177a9;
+  --info-575: #466a99; /* half step: filled primary button, 4.8:1 with its stone-100 label (the lightest info that clears 4.5:1 with margin) */
   --info-600: #416492;
   --info-700: #34547f;
   --info-800: #2a486f;
@@ -144,6 +149,7 @@
   /* Corporate brand CI — PANTONE 186 C. Same in light and dark. */
   --brand-186c: #c8102e;
 
-  /* Radius base — placeholder */
-  --radius-base: 0.625rem;
+  /* Radius base: the control radius at 32–40px height (rounded-lg). The
+     rest of the scale is in theme.css. */
+  --radius-base: 0.75rem; /* 12px */
 }
