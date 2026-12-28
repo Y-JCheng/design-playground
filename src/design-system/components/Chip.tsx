@@ -33,7 +33,7 @@ const colorClasses: Record<ChipColor, string> = {
   error: "bg-status-error-bg text-status-error-text",
 };
 
-const focus = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
 
 export type ChipProps = Omit<ComponentProps<"span">, "onSelect" | "children"> & {
   children: ReactNode;

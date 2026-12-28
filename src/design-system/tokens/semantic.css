@@ -108,6 +108,7 @@
   --accent: var(--bg-subtle);
   --accent-foreground: var(--text-primary);
   --destructive: var(--status-error-text);
+  --invalid-fill: var(--error-700);
   --border: var(--border-subtle);
   --input: var(--border-control); /* field boundary: ≥3:1 (WCAG 1.4.11) */
   --ring: var(--focus-ring);
@@ -213,6 +214,7 @@
   --accent: var(--bg-subtle);
   --accent-foreground: var(--text-primary);
   --destructive: var(--status-error-text);
+  --invalid-fill: var(--error-400);
   --border: var(--border-subtle);
   --input: var(--border-control); /* field boundary: ≥3:1 (WCAG 1.4.11) */
   --ring: var(--focus-ring);

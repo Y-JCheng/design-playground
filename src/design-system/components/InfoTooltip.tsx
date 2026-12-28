@@ -28,7 +28,7 @@ export function InfoTooltip({ label, triggerLabel = "More information", side = "
             type="button"
             aria-label={triggerLabel}
             className={cn(
-              "inline-flex size-6 shrink-0 items-center justify-center rounded-md text-action-primary-bg outline-none transition-colors hover:bg-status-info-bg focus-visible:ring-3 focus-visible:ring-ring/50",
+              "inline-flex size-6 shrink-0 items-center justify-center rounded-md text-action-primary-bg outline-none transition-colors hover:bg-status-info-bg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               className,
             )}
           />

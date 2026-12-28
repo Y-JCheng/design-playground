@@ -13,7 +13,7 @@
  *   hover     border-control-hover; checked controls mix a thin layer of ink into the primary fill
  *   checked   filled primary (= info blue), label colour primary-foreground
  *   focus     2px ring with an offset, same as Button
- *   invalid   red 2px frame (border + inset ring: a shape cue, not only colour) and a light error fill; checked keeps the primary fill.
+ *   invalid   red 2px frame (border + inset ring: a shape cue, not only colour) and a light error fill; checked is a solid red fill in a double ring (gap + red ring).
  *             Set `aria-invalid` on the Checkbox or Switch, and on the RadioGroup (not on each radio: ARIA allows it on the group).
  *   disabled  50% opacity
  * `data-state="hover|pressed|focus"` forces a state for reference sheets and tests.
@@ -62,13 +62,17 @@ const checkedFill =
   "data-checked:border-transparent data-checked:hover:border-transparent data-checked:data-[state=hover]:border-transparent data-checked:bg-primary data-checked:text-primary-foreground data-checked:hover:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-hover))] data-checked:active:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-pressed))] data-checked:data-[state=hover]:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-hover))] data-checked:data-[state=pressed]:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-pressed))]";
 
 /**
- * Invalid and checked: the fill stays primary (the control is still checked), and the frame turns red and doubles to 2px
- * (1px border + 1px inset ring). The thicker frame is the non-colour cue (WCAG 1.4.1), so it shows in greyscale too.
+ * Invalid and checked: a solid red fill (`--invalid-fill`, error-700 in light, error-400 in dark; the mark keeps the checked
+ * colour, so it is a white check on red) inside a double ring: a 2px gap of page colour, then a 2px red ring. The gap and the extra
+ * ring are the non-colour cue (WCAG 1.4.1: they show in greyscale, and for red-green colour blindness, where red and the
+ * primary blue are nearly the same lightness). Keyboard focus swaps the red ring for the thicker focus ring, so focus still shows.
  */
 const invalidChecked = [
-  "is-invalid:data-checked:border-destructive is-invalid:data-checked:hover:border-destructive is-invalid:data-checked:data-[state=hover]:border-destructive",
-  // the light error fill must not beat the primary one: the checked fills (rest, hover, pressed) again, with the invalid variant
-  "is-invalid:data-checked:bg-primary is-invalid:data-checked:hover:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-hover))] is-invalid:data-checked:active:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-pressed))] is-invalid:data-checked:data-[state=hover]:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-hover))] is-invalid:data-checked:data-[state=pressed]:bg-[color-mix(in_srgb,var(--primary),var(--foreground)_var(--state-pressed))]",
+  "is-invalid:data-checked:border-transparent is-invalid:data-checked:hover:border-transparent is-invalid:data-checked:data-[state=hover]:border-transparent",
+  "is-invalid:data-checked:ring-2 is-invalid:data-checked:ring-destructive is-invalid:data-checked:ring-offset-2 is-invalid:data-checked:ring-offset-background is-invalid:data-checked:inset-ring-0",
+  "is-invalid:data-checked:focus-visible:ring-4 is-invalid:data-checked:focus-visible:ring-ring is-invalid:data-checked:data-[state=focus]:ring-4 is-invalid:data-checked:data-[state=focus]:ring-ring",
+  // the fill: solid red at rest, hover and pressed (written out in full so Tailwind can detect the classes)
+  "is-invalid:data-checked:bg-invalid-fill is-invalid:data-checked:hover:bg-[color-mix(in_srgb,var(--invalid-fill),var(--foreground)_var(--state-hover))] is-invalid:data-checked:active:bg-[color-mix(in_srgb,var(--invalid-fill),var(--foreground)_var(--state-pressed))] is-invalid:data-checked:data-[state=hover]:bg-[color-mix(in_srgb,var(--invalid-fill),var(--foreground)_var(--state-hover))] is-invalid:data-checked:data-[state=pressed]:bg-[color-mix(in_srgb,var(--invalid-fill),var(--foreground)_var(--state-pressed))]",
 ].join(" ");
 
 function states(fill: string) {

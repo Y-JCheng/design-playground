@@ -159,16 +159,17 @@ async function expectSelectionContrast(canvasElement: HTMLElement) {
     const mc = contrast(fill, over(pixel(m), fill));
     if (mc < 3) problems.push(`${l} mark ${mc.toFixed(2)}`);
   }
-  // invalid + checked: the fill stays primary (still checked) and the frame is red, 2px (border + inset ring)
+  // invalid + checked: a solid red fill (not the primary blue) inside a double ring, and the fill reads ≥3:1 on the surface
   for (const l of ["Checkbox bad", "Radio bad", "Switch bad"]) {
     const el = q(l);
+    el.style.transition = "none";
     const good = css(q(l.replace("bad", "on"))).backgroundColor;
-    if (css(el).backgroundColor !== good) problems.push(`${l} fill changed`);
-    const b = pixel(css(el).borderTopColor);
-    if (!(b[0] > b[2])) problems.push(`${l} border is not red`);
-    if (!/inset|rgb/.test(css(el).boxShadow) || css(el).boxShadow === "none") problems.push(`${l} has no inset frame`);
-    const c = contrast(over(b, behind), behind);
-    if (c < 3) problems.push(`${l} frame ${c.toFixed(2)}`);
+    if (css(el).backgroundColor === good) problems.push(`${l} fill did not change`);
+    const f = pixel(css(el).backgroundColor);
+    if (!(f[0] > f[2] + 40)) problems.push(`${l} fill is not red`);
+    if (!css(el).boxShadow.includes("0px 0px 0px 4px")) problems.push(`${l} has no outer ring`);
+    const c = contrast(over(f, behind), behind);
+    if (c < 3) problems.push(`${l} fill ${c.toFixed(2)}`);
   }
   // unchecked switch thumb vs its track fill
   const sw = q("Switch rest");
@@ -305,10 +306,11 @@ export const UncheckedIsSurface = meta.story({
 
 export const UncheckedIsSurfaceDark = UncheckedIsSurface.extend({ globals: { theme: "dark" } });
 
-// Checked and invalid: still primary (it is checked), with a red 2px frame (border + inset ring), for all three.
-export const InvalidCheckedKeepsPrimary = meta.story({
+// Checked and invalid: a solid red fill inside a double ring (2px gap, then a 2px red ring) for all three. The extra
+// ring is the non-colour cue: red and the primary blue are nearly the same lightness for red-green colour blindness.
+export const InvalidCheckedIsRedDoubleRing = meta.story({
   render: () => (
-    <div className="flex items-center gap-4 rounded-xl bg-bg-surface p-6">
+    <div className="flex items-center gap-6 rounded-xl bg-bg-surface p-6">
       <Checkbox aria-label="Box bad" defaultChecked aria-invalid />
       <RadioGroup defaultValue="x" className="w-auto" aria-invalid>
         <RadioGroupItem value="x" aria-label="Radio bad" />
@@ -320,12 +322,15 @@ export const InvalidCheckedKeepsPrimary = meta.story({
   play: async ({ canvas }) => {
     const all = [canvas.getByRole("checkbox", { name: "Box bad" }), canvas.getByRole("radio", { name: "Radio bad" }), canvas.getByRole("switch", { name: "Switch bad" })];
     for (const el of all) el.style.transition = "none";
-    const good = css(canvas.getByRole("checkbox", { name: "Box good" })).backgroundColor;
+    const good = canvas.getByRole("checkbox", { name: "Box good" });
+    await expect(css(good).boxShadow).toBe("none"); // a normal checked control has no ring
     for (const el of all) {
-      await expect(css(el).backgroundColor).toBe(good); // still the primary fill
-      const b = pixel(css(el).borderTopColor);
-      await expect(b[0]).toBeGreaterThan(b[2]); // red border …
-      await expect(css(el).boxShadow).not.toBe("none"); // … plus the inset ring: 2px in all, a shape cue
+      const bg = pixel(css(el).backgroundColor);
+      await expect(bg[0]).toBeGreaterThan(bg[2] + 40); // solid red, not the primary blue
+      await expect(css(el).backgroundColor).not.toBe(css(good).backgroundColor);
+      const shadow = css(el).boxShadow;
+      await expect(shadow).toContain("0px 0px 0px 2px"); // the 2px gap …
+      await expect(shadow).toContain("0px 0px 0px 4px"); // … and the red ring around it
     }
     // aria-invalid sits on the group, not on the radio itself
     await expect(canvas.getByRole("radiogroup")).toHaveAttribute("aria-invalid", "true");
@@ -334,4 +339,19 @@ export const InvalidCheckedKeepsPrimary = meta.story({
   },
 });
 
-export const InvalidCheckedKeepsPrimaryDark = InvalidCheckedKeepsPrimary.extend({ globals: { theme: "dark" } });
+export const InvalidCheckedIsRedDoubleRingDark = InvalidCheckedIsRedDoubleRing.extend({ globals: { theme: "dark" } });
+// the mark on the red fill keeps ≥4.5:1 (white check on error-700 in light, dark ink on error-400 in dark)
+export const InvalidCheckedMarkContrast = meta.story({
+  render: () => (
+    <div className="rounded-xl bg-bg-surface p-6">
+      <Checkbox aria-label="Box bad" defaultChecked aria-invalid />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const el = canvas.getByRole("checkbox", { name: "Box bad" });
+    el.style.transition = "none";
+    const c = contrast(pixel(css(el).backgroundColor), pixel(css(el).color));
+    await expect(c).toBeGreaterThanOrEqual(4.5);
+  },
+});
+export const InvalidCheckedMarkContrastDark = InvalidCheckedMarkContrast.extend({ globals: { theme: "dark" } });

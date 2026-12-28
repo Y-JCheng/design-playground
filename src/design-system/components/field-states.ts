@@ -14,8 +14,8 @@
  * States (colours are tokens, so both themes work):
  *   rest      border-control  — 3:1 or more against canvas and surface (WCAG 1.4.11)
  *   hover     border-control-hover — the border moves toward the ink, never fades
- *   focus     border-ring plus a soft ring (keyboard focus is always visible)
- *   invalid   destructive 2px frame (border + inset ring: a shape cue, not only colour) plus a light error fill (field-invalid); red ring only when focused
+ *   focus     border-ring plus the same 2px solid ring with a 2px offset as Button (keyboard focus is always visible)
+ *   invalid   destructive 2px frame (border + inset ring: a shape cue, not only colour) plus a light error fill (field-invalid); red 2px ring when focused
  *   disabled  50% opacity (exempt from WCAG contrast)
  * `data-state="hover|focus"` forces a state for reference sheets and tests.
  *
@@ -83,21 +83,21 @@ export const otpSlotSizeClasses: Record<FieldSize, string> = {
 export const fieldStates = [
   "transition-colors duration-150 border-border-field bg-field dark:bg-field border-[length:var(--border-hairline)]",
   "hover:not-aria-[invalid=true]:not-focus-visible:border-border-control-hover data-[state=hover]:border-border-control-hover",
-  "data-[state=focus]:border-ring data-[state=focus]:ring-3 data-[state=focus]:ring-ring/50",
+  "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=focus]:border-ring data-[state=focus]:ring-2 data-[state=focus]:ring-ring data-[state=focus]:ring-offset-2 data-[state=focus]:ring-offset-background",
   "aria-invalid:bg-field-invalid dark:aria-invalid:bg-field-invalid dark:aria-invalid:border-destructive aria-invalid:inset-ring-1 aria-invalid:inset-ring-destructive",
   // The ring is the focus indicator and nothing else: invalid at rest is border + fill only (shadcn adds a
   // red halo), and a focused invalid field gets shadcn's red ring (destructive/20, /40 in dark) over its red border.
-  "aria-invalid:ring-0! aria-invalid:focus-visible:ring-3! aria-invalid:focus-visible:ring-destructive/20! dark:aria-invalid:focus-visible:ring-destructive/40! aria-invalid:data-[state=focus]:ring-3! aria-invalid:data-[state=focus]:ring-destructive/20! dark:aria-invalid:data-[state=focus]:ring-destructive/40!",
+  "aria-invalid:ring-0! aria-invalid:focus-visible:ring-2! aria-invalid:focus-visible:ring-destructive! aria-invalid:data-[state=focus]:ring-2! aria-invalid:data-[state=focus]:ring-destructive!",
 ].join(" ");
 
 /** States of a group that owns the border (InputGroup): state comes from its children. */
 export const groupStates = [
   "transition-colors duration-150 border-border-field bg-field dark:bg-field border-[length:var(--border-hairline)]",
   "hover:not-has-[[aria-invalid=true]]:not-focus-within:border-border-control-hover data-[state=hover]:border-border-control-hover",
-  "data-[state=focus]:border-ring data-[state=focus]:ring-3 data-[state=focus]:ring-ring/50",
+  "has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:border-ring has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-offset-2 has-[[data-slot=input-group-control]:focus-visible]:[&:not(:has([popover]_[data-slot=input-group-control]:focus-visible))]:ring-offset-background data-[state=focus]:border-ring data-[state=focus]:ring-2 data-[state=focus]:ring-ring data-[state=focus]:ring-offset-2 data-[state=focus]:ring-offset-background",
   "has-[[aria-invalid=true]]:bg-field-invalid dark:has-[[aria-invalid=true]]:bg-field-invalid has-[[aria-invalid=true]]:inset-ring-1 has-[[aria-invalid=true]]:inset-ring-destructive",
   // Same rule as fieldStates: no ring at rest, the red ring on focus.
-  "has-[[aria-invalid=true]]:ring-0! has-[[aria-invalid=true]]:has-[:focus-visible]:ring-3! has-[[aria-invalid=true]]:has-[:focus-visible]:ring-destructive/20! dark:has-[[aria-invalid=true]]:has-[:focus-visible]:ring-destructive/40! has-[[aria-invalid=true]]:data-[state=focus]:ring-3! has-[[aria-invalid=true]]:data-[state=focus]:ring-destructive/20! dark:has-[[aria-invalid=true]]:data-[state=focus]:ring-destructive/40!",
+  "has-[[aria-invalid=true]]:ring-0! has-[[aria-invalid=true]]:has-[:focus-visible]:ring-2! has-[[aria-invalid=true]]:has-[:focus-visible]:ring-destructive! has-[[aria-invalid=true]]:data-[state=focus]:ring-2! has-[[aria-invalid=true]]:data-[state=focus]:ring-destructive!",
 ].join(" ");
 
 /**

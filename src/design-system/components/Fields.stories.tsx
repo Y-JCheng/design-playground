@@ -6,6 +6,8 @@ import { InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { InputOTP, InputOTPGroup } from "@/components/ui/input-otp";
 import { Select, SelectValue } from "@/components/ui/select";
 import { contrast, over, pixel } from "../theme/contrast";
+import { Button } from "./Button";
+import { Checkbox } from "./Checkbox";
 import { ComboboxInput } from "./ComboboxInput";
 import { FIELD_SIZES, FIELD_SIZE_SPECS } from "./field-states";
 import { Input } from "./Input";
@@ -248,9 +250,10 @@ export const InvalidRing = meta.story({
       await userEvent.click(el);
       await expect(hasRing(host)).toBe(true);
       // the ring is red (r well above b), not the neutral focus colour
-      const ring = css(host).boxShadow.match(/oklab\(\S+ (\S+) \S+[^)]*\) 0px 0px 0px [1-9]\d*px(?! inset)/);
+      const ring = css(host).boxShadow.match(/((?:oklab|rgba?|color)\([^)]*\)) 0px 0px 0px 4px/);
       await expect(ring).not.toBeNull();
-      await expect(parseFloat(ring![1])).toBeGreaterThan(0.1); // oklab a > 0: red
+      const rgb = pixel(ring![1]);
+      await expect(rgb[0]).toBeGreaterThan(rgb[2] + 40);
       el.blur();
       await expect(hasRing(host)).toBe(false);
     }
@@ -265,3 +268,33 @@ export const Disabled = meta.story({
     await expect(css(input).opacity).toBe("0.5");
   },
 });
+
+// One focus style for every control: a 2px solid ring with a 2px offset, the same on a field as on a button or a checkbox.
+const focusStyle = (el: Element) => {
+  const cs = getComputedStyle(el);
+  return cs.boxShadow;
+};
+export const FocusRingMatchesButton = meta.story({
+  render: () => (
+    <div className="flex items-center gap-6 rounded-xl bg-bg-surface p-6">
+      <Input data-state="focus" aria-label="Field" />
+      <Button data-state="focus">Button</Button>
+      <Checkbox data-state="focus" aria-label="Box" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const el of [canvas.getByLabelText("Field"), canvas.getByRole("button"), canvas.getByRole("checkbox")]) (el as HTMLElement).style.transition = "none";
+    const field = focusStyle(canvas.getByLabelText("Field"));
+    const button = focusStyle(canvas.getByRole("button"));
+    const box = focusStyle(canvas.getByRole("checkbox"));
+    for (const shadow of [field, button, box]) {
+      await expect(shadow).toContain("0px 0px 0px 2px"); // the 2px offset …
+      await expect(shadow).toContain("0px 0px 0px 4px"); // … and the 2px ring around it
+    }
+    // the ring colour is the same solid colour (no half-transparent halo)
+    const ring = (s: string) => s.match(/rgb\([^)]*\) 0px 0px 0px 4px/)![0];
+    await expect(ring(field)).toBe(ring(button));
+    await expect(ring(box)).toBe(ring(button));
+  },
+});
+export const FocusRingMatchesButtonDark = FocusRingMatchesButton.extend({ globals: { theme: "dark" } });

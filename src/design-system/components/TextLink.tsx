@@ -25,7 +25,7 @@ export type TextLinkProps = Omit<ComponentProps<"a">, "ref" | "href"> & {
 };
 
 const base =
-  "rounded-sm underline decoration-1 underline-offset-4 outline-none box-decoration-clone transition-colors hover:decoration-2 data-[state=hover]:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=focus]:ring-3 data-[state=focus]:ring-ring/50";
+  "rounded-sm underline decoration-1 underline-offset-4 outline-none box-decoration-clone transition-colors hover:decoration-2 data-[state=hover]:decoration-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=focus]:ring-2 data-[state=focus]:ring-ring data-[state=focus]:ring-offset-2 data-[state=focus]:ring-offset-background";
 
 const tones = {
   primary:

@@ -223,7 +223,7 @@ export function TreeSelect({
 
   // cn (tailwind-merge) so the variant's fill beats the state fill and `className` can set the width
   const triggerClasses = cn(
-    "flex w-full items-center justify-between gap-2 border text-left whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+    "flex w-full items-center justify-between gap-2 border text-left whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
     selectSizeClasses[size],
     fieldStates,
     fieldVariantClasses[variant],

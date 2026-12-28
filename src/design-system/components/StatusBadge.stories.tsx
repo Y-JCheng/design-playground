@@ -81,3 +81,36 @@ export const ColorBySizeDark = meta.story({
   render: matrix,
   play: async ({ canvasElement }) => expectMatrix(canvasElement),
 });
+
+// Colour is never the only cue: with `icon` every status gets its own glyph, and the label still says the status in words.
+export const WithIcons = meta.story({
+  render: () => (
+    <div className="flex flex-wrap gap-2 rounded-xl bg-bg-surface p-4">
+      {STATUSES.map((st) => (
+        <StatusBadge key={st} status={st} icon data-testid={st}>
+          {st}
+        </StatusBadge>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const svg = (st: string) => canvas.getByTestId(st).querySelector("svg");
+    await expect(svg("neutral")).toBeNull(); // neutral has no status to show
+    const shapes = new Set<string>();
+    for (const st of ["info", "success", "warning", "error", "ai"]) {
+      const icon = svg(st)!;
+      await expect(icon).toHaveAttribute("aria-hidden", "true"); // decorative, the text carries the status
+      shapes.add(icon.innerHTML);
+    }
+    await expect(shapes.size).toBe(5); // five different shapes, not five tints of one
+    await expect(canvas.getByText("success")).toBeVisible();
+  },
+});
+export const WithIconsDark = WithIcons.extend({ globals: { theme: "dark" } });
+
+export const WithoutIconByDefault = meta.story({
+  args: { status: "success", children: "Paid" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Paid").querySelector("svg")).toBeNull();
+  },
+});
