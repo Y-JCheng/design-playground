@@ -1,0 +1,25 @@
+/*
+ * SPACING
+ *
+ * Use Tailwind's own spacing scale (4px steps: gap-4 = 16px, p-6 = 24px).
+ * shadcn components use the same scale, so there is one scale everywhere.
+ *
+ * The only custom spacing values are the layout values that change with
+ * the viewport. Each is mobile-first (<900px) with a ≥900px override, and is
+ * exposed in theme.css as a Tailwind spacing name:
+ *   --layout-page-margin  -> px-page   (page left/right margin)
+ *   --layout-section-gap  -> gap-section, mt-section (between page sections)
+ * Any other per-viewport difference is written at the use site with the
+ * `desktop:` breakpoint (900px), e.g. `gap-3 desktop:gap-4`.
+ */
+:root {
+  --layout-page-margin: 20px;
+  --layout-section-gap: 32px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --layout-page-margin: 40px;
+    --layout-section-gap: 48px;
+  }
+}

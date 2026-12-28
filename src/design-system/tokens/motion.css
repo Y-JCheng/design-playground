@@ -1,0 +1,50 @@
+/*
+ * WATER MOTION — how controls respond to a press.
+ *
+ * On press a ripple spreads from the pointer (--rx / --ry, set by
+ * rippleOrigin() in button-states.ts, centred for the keyboard), drawn in the
+ * button's own label colour so it works on every fill and in both themes, and
+ * dissolves slowly after release. Hover has no animation: only the state layer.
+ *
+ * --water-mix is how strong the ripple is. It is small by default so the label
+ * stays ≥ 4.5:1 on tinted fills; filled buttons raise it (`raised` in
+ * button-states.ts) because their label is far above 4.5:1.
+ *
+ * prefers-reduced-motion switches it off.
+ */
+
+@utility water {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  /* The ripple sits behind the label (z-index -1 inside the isolated button) and above the fill. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, currentColor calc(var(--water-mix, 8%) * 1.25), transparent);
+    opacity: 0;
+    clip-path: circle(0% at var(--rx, 50%) var(--ry, 50%));
+    /* after release: fade slowly, and only then collapse the disc */
+    transition:
+      opacity 700ms ease-out,
+      clip-path 0s linear 700ms;
+  }
+  &:active::after,
+  &[data-state="pressed"]::after {
+    opacity: 1;
+    clip-path: circle(150% at var(--rx, 50%) var(--ry, 50%));
+    transition:
+      opacity 120ms ease-out,
+      clip-path 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+/*
+ * Scroll fade: the edges of a scroll area fade to transparent while there is more to scroll to,
+ * so people see the content continues without a bar or a painted shadow. It is a mask, so it
+ * works on any background. Base UI's ScrollArea viewport publishes how far it can still scroll
+ * (--scroll-area-overflow-{x,y}-{start,end}, in px); the fade is that distance, capped at
+ * --scroll-fade-size, so it grows in as you leave an edge and disappears when you reach it.
+ * Used through <ScrollArea variant="fade"> (design-system/components/ScrollArea.tsx).
+ */
+@utility scroll-fade-y {
+  --scroll-fade-size: 24px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 min(var(--scroll-area-overflow-y-start, 0px), var(--scroll-fade-size)),
+    #000 calc(100% - min(var(--scroll-area-overflow-y-end, 0px), var(--scroll-fade-size))),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 min(var(--scroll-area-overflow-y-start, 0px), var(--scroll-fade-size)),
+    #000 calc(100% - min(var(--scroll-area-overflow-y-end, 0px), var(--scroll-fade-size))),
+    transparent 100%
+  );
+}
+
+@utility scroll-fade-x {
+  --scroll-fade-size: 24px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 min(var(--scroll-area-overflow-x-start, 0px), var(--scroll-fade-size)),
+    #000 calc(100% - min(var(--scroll-area-overflow-x-end, 0px), var(--scroll-fade-size))),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 min(var(--scroll-area-overflow-x-start, 0px), var(--scroll-fade-size)),
+    #000 calc(100% - min(var(--scroll-area-overflow-x-end, 0px), var(--scroll-fade-size))),
+    transparent 100%
+  );
+}
+
+/* both axes: the two masks are intersected */
+@utility scroll-fade-both {
+  --scroll-fade-size: 24px;
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 min(var(--scroll-area-overflow-y-start, 0px), var(--scroll-fade-size)),
+      #000 calc(100% - min(var(--scroll-area-overflow-y-end, 0px), var(--scroll-fade-size))),
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0,
+      #000 min(var(--scroll-area-overflow-x-start, 0px), var(--scroll-fade-size)),
+      #000 calc(100% - min(var(--scroll-area-overflow-x-end, 0px), var(--scroll-fade-size))),
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 min(var(--scroll-area-overflow-y-start, 0px), var(--scroll-fade-size)),
+      #000 calc(100% - min(var(--scroll-area-overflow-y-end, 0px), var(--scroll-fade-size))),
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0,
+      #000 min(var(--scroll-area-overflow-x-start, 0px), var(--scroll-fade-size)),
+      #000 calc(100% - min(var(--scroll-area-overflow-x-end, 0px), var(--scroll-fade-size))),
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
